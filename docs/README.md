@@ -77,6 +77,7 @@ docs/
 ├── 📄 README.md                                  # This file
 │
 ├── 📖 Core Documentation
+│   ├── design.md                                # What the repository owns, invariants, decisions
 │   ├── getting-started.md                       # New user onboarding guide
 │   └── framework-decision-rationale.md          # Architectural decisions explained
 │
@@ -90,6 +91,20 @@ docs/
 ### File Descriptions
 
 #### Core Documentation
+
+📄 design.md
+The repository's living design document. Covers:
+
+- What the repository owns and what belongs elsewhere
+- How policy, standards, registry, risk scenarios, model cards and templates fit together
+- Invariants every change must respect
+- Decisions that shape the design, with their approval status
+
+Purpose: Give reviewers and agents one place to check a change against
+
+Target Audience: Maintainers, reviewers, contributors proposing structural changes
+
+---
 
 📄 getting-started.md
 Comprehensive onboarding guide for new repository users. Covers:
@@ -312,9 +327,9 @@ ORCID: [0009-0008-7695-4093](https://orcid.org/0009-0008-7695-4093)
 
 ### Documentation Statistics
 
-- Core Documentation Files: 2 (getting started, framework rationale)
+- Core Documentation Files: 3 (design, getting started, framework rationale)
 - Article Templates: 2 (README template, explainer template)
-- Total Documentation Resources: 4 files + 1 subdirectory
+- Total Documentation Resources: 5 files + 1 subdirectory
 
 ### Repository Information
 

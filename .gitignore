@@ -21,6 +21,8 @@ config.local.*
 staging/
 spec/
 internal-files/
+recycle-bin/
+reference-files*/
 
 # ----------------------------------------------------------------------------
 # IDE & EDITOR

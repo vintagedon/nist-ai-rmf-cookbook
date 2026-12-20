@@ -3,7 +3,7 @@
 title: "NIST AI RMF Cookbook"
 description: "Operational AI governance for small teams producing work with downstream impact"
 author: "VintageDon"
-date: "2026-03-29"
+date: "2026-12-20"
 version: "0.2.1"
 status: "Active"
 tags:
@@ -14,20 +14,35 @@ related_documents:
   - "[Getting Started](docs/getting-started.md)"
   - "[Framework Decision Rationale](docs/framework-decision-rationale.md)"
   - "[Mission Statement](mission-statement.md)"
+  - "[Roadmap](ROADMAP.md)"
 ---
 -->
 
-# 🧭 NIST AI RMF Cookbook
+<div align="center">
+  <h1>🧭 NIST AI RMF Cookbook</h1>
+  <p><strong>Operational AI governance for small teams producing work with downstream impact.</strong></p>
+  <p>Operational AI governance system for a six-person citizen science team producing enhanced research datasets. We operationalized the same rigor we apply to data quality into AI governance, not because regulations require it, but because quality outputs require quality process.</p>
+  <p><em>v0.2 (October 2025) is the latest release. v0.3 is in progress for Q1 2027; see the <a href="ROADMAP.md">roadmap</a>.</em></p>
 
-Operational AI governance for small teams producing work with downstream impact.
+  <p>
+    <img src="https://img.shields.io/badge/Framework-NIST_AI_RMF_1.0-1f4e79" alt="Framework: NIST AI RMF 1.0">
+    <img src="https://img.shields.io/badge/Model_Cards-130%2B-3d8f8f" alt="130+ model cards">
+    <img src="https://img.shields.io/badge/Version-0.2-orange" alt="Version 0.2">
+    <img src="https://img.shields.io/badge/Status-Active_Development-green" alt="Status: active development">
+    <a href="https://doi.org/10.5281/zenodo.17332822"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17332822.svg" alt="DOI 10.5281/zenodo.17332822"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT"></a>
+  </p>
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.1-orange.svg)]()
-[![Status](https://img.shields.io/badge/status-active--development-green.svg)]()
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PENDING.svg)](https://doi.org/10.5281/zenodo.PENDING)
-
-> Project Status: v0.2, Active Development
-> Operational AI governance system for a six-person citizen science team producing enhanced research datasets. We operationalized the same rigor we apply to data quality into AI governance, not because regulations require it, but because quality outputs require quality process.
+  <p>
+    <a href="#-what-this-is">About</a> ·
+    <a href="#-key-features">Features</a> ·
+    <a href="#-quick-start">Quick Start</a> ·
+    <a href="#-repository-structure">Structure</a> ·
+    <a href="#-framework-integration">Frameworks</a> ·
+    <a href="ROADMAP.md">Roadmap</a> ·
+    <a href="#-citation--archival-record">Cite</a>
+  </p>
+</div>
 
 ---
 
@@ -83,10 +98,11 @@ nist-ai-rmf-cookbook/
 ├── 📂 docs/
 │   ├── 📂 article-templates/          # Article/blog templates
 │   ├── 📂 documentation-standards/    # Templates, tagging strategy
+│   ├── 📄 design.md                   # What the repository owns, invariants, decisions
 │   ├── 📄 framework-decision-rationale.md
 │   ├── 📄 getting-started.md
 │   └── 📄 glossary-of-terms.md
-├── 📂 internal-files/                 # Working documents
+├── 📂 internal-files/                 # Working documents (gitignored)
 ├── 📂 model-cards/                    # 130+ vendor model assessments (YAML)
 ├── 📂 model-cards-templates/          # Reusable model card templates
 ├── 📂 policies-proxmox-cluster/       # Our operational implementation
@@ -97,25 +113,23 @@ nist-ai-rmf-cookbook/
 │   └── 📂 standards/
 ├── 📂 policy-templates/               # Reusable policy structure templates
 ├── 📂 risk-scenario-templates/        # CIS-RAM risk documentation patterns
-├── 📂 schemas/                        # YAML validation schemas
+├── 📂 schemas/                        # YAML validation schemas (planned)
 ├── 📂 shared/                         # Cross-project utilities
-├── 📂 spec/                           # Specifications
 ├── 📂 standards/                      # Standard templates
-├── 📂 staging/                        # Staged work
-├── 📂 work-logs/                      # Development history
 ├── 📄 AGENTS.md                       # Agent context
 ├── 📄 CLAUDE.md                       # Pointer to AGENTS.md
 ├── 📄 mission-statement.md
 ├── 📄 LICENSE
-├── 📄 LICENSE-DATA
-└── 📄 README.md                       # This file
+├── 📄 LICENSE-DATA                    # Retired; see LICENSE
+├── 📄 README.md                       # This file
+└── 📄 ROADMAP.md                      # Direction and milestone status
 ```
 
-Each directory contains its own README with detailed navigation. See [`docs/getting-started.md`](./docs/getting-started.md) for comprehensive structure explanation and navigation by intent.
+Most directories contain their own README with detailed navigation; the appendix, model card and risk scenario template directories do not yet. See [`docs/getting-started.md`](./docs/getting-started.md) for comprehensive structure explanation and navigation by intent.
 
 ---
 
-## 🛠️ The Story: v0.1 → v0.2
+## 🛠️ The Story: v0.1 → v0.3
 
 ### v0.1: The Ad-Hoc Phase (Q3 2025)
 
@@ -167,6 +181,10 @@ Framework integration: We chose frameworks based on practical operational needs:
 - Colorado SB-24-205: concrete regulatory language and requirements
 
 Result: Comprehensive governance system running on commodity infrastructure ($250/month tool costs, open-source where possible) with enterprise-grade rigor. This is what operational AI governance looks like at small-team scale, not scaled-down enterprise programs or aspirational frameworks, but actual practice.
+
+### v0.3: Showing It Works (Q1 2027, in progress)
+
+v0.2 documented the governance. v0.3 demonstrates it: how we evaluate a provider, authorize a deployment, constrain an agent, measure behavior, keep evidence without creating new exposure, and respond when something changes. The schedule follows NIST's SI RMF 2.0 public comment period, which closes February 8, 2027. Two small tools come with it: `rmf-compare`, which traces framework changes to the Cookbook documents they affect, and `ai-evals`, which tests whether AI-assisted operations stay inside their approved boundaries. See the [roadmap](ROADMAP.md) for milestones and status.
 
 ---
 
@@ -237,7 +255,7 @@ Each card maps to NIST trustworthiness characteristics (valid/reliable, safe, se
 
 Reusable patterns extracted from operational documentation:
 
-- Model card templates with YAML schema validation
+- Model card templates (YAML)
 - Policy structure templates with inline guidance
 - Risk scenario documentation patterns (CIS-RAM methodology)
 - Impact assessment templates (AISIA format)
@@ -245,7 +263,7 @@ Reusable patterns extracted from operational documentation:
 
 ### Schemas (`/schemas/`)
 
-YAML schemas for structure enforcement and validation across all documentation types. Enables automated quality checks and consistency verification.
+Planned YAML schemas for structure enforcement and validation. The directory currently documents the planned schemas; validation is not yet implemented.
 
 ### What's NOT Here Yet
 
@@ -253,7 +271,7 @@ Realistic scope acknowledgment for v0.2:
 
 - ❌ Universal governance solution: our implementation reflects our specific context; yours will differ
 - ❌ Complete risk scenario library: we build as we encounter scenarios, not speculatively
-- ❌ Full automation tooling: YAML validation works; CI/CD workflows and GRC integration planned for future releases
+- ❌ Full automation tooling: YAML schema validation, CI/CD workflows and GRC integration are planned for future releases
 - ❌ Extended implementation guides: focusing on core operational needs first; detailed guides as community needs emerge
 - ❌ Certification audit support: this demonstrates governance maturity but doesn't replace professional audit preparation
 
@@ -320,25 +338,25 @@ This repository is archived and versioned through Zenodo to ensure long-term ava
 
 Version 0.2.0 Citation:
 
-Donald, F. (2025). *NIST AI RMF Cookbook: Operational AI Governance Implementation (v0.2)*. Zenodo. <https://doi.org/10.5281/zenodo.PENDING>
+Fountain, D. (2025). *NIST AI RMF Cookbook: Operational Templates and Schemas for AI Governance Implementation* (Version v0.2.0). Zenodo. <https://doi.org/10.5281/zenodo.17452114>
 
-Why this matters: Governance frameworks need stable references. When you cite this work in policies, audit documentation, or research, the DOI ensures the specific version you referenced remains accessible. As we release new versions, each gets its own DOI. Your citations stay accurate.
+Why this matters: Governance frameworks need stable references. When you cite this work in policies, audit documentation, or research, the DOI ensures the specific version you referenced remains accessible. As we release new versions, each gets its own DOI. Your citations stay accurate. To cite the project as a whole rather than one version, use the concept DOI [10.5281/zenodo.17332822](https://doi.org/10.5281/zenodo.17332822), which always resolves to the latest version.
 
 When to cite: adapting our policies for your organization, using our model card templates, referencing our framework integration approach, or building on our risk assessment methodology.
 
 BibTeX:
 
 ```bibtex
-@software{donald_2025_nist_ai_rmf_cookbook_v02,
-  author       = {Donald, Frederick},
-  title        = {{NIST AI RMF Cookbook: Operational AI Governance 
-                   Implementation}},
+@software{fountain_2025_nist_ai_rmf_cookbook_v02,
+  author       = {Fountain, Donald},
+  title        = {{NIST AI RMF Cookbook: Operational Templates and Schemas
+                   for AI Governance Implementation}},
   month        = oct,
   year         = 2025,
   publisher    = {Zenodo},
   version      = {0.2.0},
-  doi          = {10.5281/zenodo.PENDING},
-  url          = {https://doi.org/10.5281/zenodo.PENDING}
+  doi          = {10.5281/zenodo.17452114},
+  url          = {https://doi.org/10.5281/zenodo.17452114}
 }
 ```
 
@@ -380,13 +398,13 @@ We voluntarily adopted Colorado SB-24-205 requirements as part of proactive gove
 
 ### This Repository
 
-[10] F. Donald, "NIST AI RMF Cookbook: Operational AI Governance Implementation," v0.2.0, Zenodo, Oct. 2025. Available: <https://doi.org/10.5281/zenodo.PENDING>
+[10] D. Fountain, "NIST AI RMF Cookbook: Operational Templates and Schemas for AI Governance Implementation," v0.2.0, Zenodo, Oct. 2025. Available: <https://doi.org/10.5281/zenodo.17452114>
 
 ---
 
 Document Version: 0.2.1
-Last Updated: 2026-03-29
+Last Updated: 2026-12-20
 Framework: NIST AI RMF 1.0 + CIS-RAM + CIS Controls v8.1 IG1 + Colorado SB-24-205
-Status: Active Development
+Status: Active Development (v0.3 in progress)
 License: MIT
-Contact: [GitHub Issues](https://github.com/radioastronomyio/nist-ai-rmf-cookbook/issues)
+Contact: [GitHub Issues](https://github.com/vintagedon/nist-ai-rmf-cookbook/issues)
