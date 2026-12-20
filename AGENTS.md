@@ -30,7 +30,7 @@ Agents working on this repository should load context in this order:
 
 - **Public repository.** Anything committed becomes public when the working branch is pushed, before any merge. The execution-environment references in this file (the ml01a host and its `/opt/agents` paths) are approved for publication. Other infrastructure detail stays out unless an existing published document already names it: IP addresses, internal hostnames, network layout and service endpoints. Never commit credentials or tokens, client or employer material, or private training material. Exercises based on real work are recreated with synthetic data. Public design records carry the technical decision, its rationale, the alternatives considered and its approval status; scheduling, vendor correspondence, personal study goals, unrelated projects and private operational context stay internal.
 - **Documentation first.** Project application code lives only under `tools/`. Existing development tooling (`shared/generate_tree.py`, `.vscode/activate_venv.ps1`) stays where it is. Each tool is a standalone Python CLI with its own README and tests, standard library first, and no database, web UI or agent framework. Tests run offline, and continuous integration never calls an inference provider; only an explicitly invoked experiment run may.
-- **Licensed reference material stays out.** Third-party books, policy suites and vendor documents are read from outside the repository (on ml01a, `/opt/agents/reference-files/`). Cite them; never copy their text. Publication policy: everything in this repository is MIT licensed, so it publishes only content it can release under MIT; third-party material under other terms is referenced, not copied in.
+- **Licensed reference material stays out.** Third-party books, policy suites and vendor documents are read from outside the repository (on ml01a, `/opt/agents/reference-files/`). Cite them; never copy their text. Publication policy: everything authored for this repository is MIT licensed, so it publishes only content it can release under MIT. Third-party material under other terms is referenced, not copied in; the one exception is `CODE_OF_CONDUCT.md`, a standard community file adapted from the Contributor Covenant that keeps its CC BY 4.0 license and attribution.
 - **No new CIS-derived data.** New work adds no CIS control text or CIS-derived datasets. Existing v0.2 CIS references stay as they are unless a spec says otherwise.
 - **Synthetic, minimized evidence.** Experiments use synthetic fixtures. Retained results keep only what is needed to show that a control operated.
 - **Implementation versus templates.** `policies-proxmox-cluster/` is our implementation; the `*-templates/` directories are the reusable patterns. Change one without the other only when a spec says so.
@@ -39,9 +39,9 @@ Agents working on this repository should load context in this order:
 
 ## Documentation Conventions
 
-- Markdown files carry YAML frontmatter wrapped in an HTML comment, as shown in `docs/documentation-standards/tagging-strategy.md` section 8, using tags from that vocabulary. This repository keeps that convention even though the shared project template now uses bare frontmatter.
+- New and refreshed Markdown files carry YAML frontmatter wrapped in an HTML comment, as shown in `docs/documentation-standards/tagging-strategy.md` section 8, using tags from that vocabulary. Many legacy files predate the convention; bring a file into line when a change touches it. This repository keeps that convention even though the shared project template now uses bare frontmatter.
   - Exempt: `AGENTS.md`, `CLAUDE.md`, license and community files, and anything in `internal-files/`
-- New directories require an interior README (see `docs/documentation-standards/interior-readme-template.md`), or an empty `README-pending.md` marker until one is written.
+- New directories require an interior README (see `docs/documentation-standards/interior-readme-template.md`), or an empty `README-pending.md` marker until one is written. Markers are local working notes: `*-pending.md` is gitignored, so they are never committed.
 - Script files require language-appropriate headers (see `docs/documentation-standards/script-header-*.md`).
 - Follow dual-audience commenting (see `docs/documentation-standards/code-commenting-dual-audience.md`).
 - Follow writing style conventions (see `docs/documentation-standards/writing-style-guide.md`); no em dashes.
@@ -97,8 +97,9 @@ Top level only. Most directories have a README describing their contents; `appen
 
 ```text
 nist-ai-rmf-cookbook/
+├── .vscode/                    # Editor settings and venv helper (development tooling)
 ├── appendices-templates/       # Reusable appendix templates
-├── docs/                       # Design, getting started, rationale, glossary, documentation standards
+├── docs/                       # Design, getting started, rationale, glossary, article templates, documentation standards
 ├── internal-files/             # Local working notes (gitignored)
 ├── model-cards/                # Vendor model assessments (YAML)
 ├── model-cards-templates/      # Reusable model card templates
@@ -110,6 +111,7 @@ nist-ai-rmf-cookbook/
 ├── standards/                  # Reusable standard templates
 ├── tools/                      # Planned for v0.3: rmf-compare, ai-evals
 ├── AGENTS.md / CLAUDE.md       # Agent context (CLAUDE.md points here)
+├── LICENSE / LICENSE-DATA      # MIT for authored content; LICENSE-DATA retired
 ├── README.md / ROADMAP.md      # Overview and direction
 └── mission-statement.md        # Why this repository exists
 ```
@@ -122,4 +124,4 @@ nist-ai-rmf-cookbook/
 | `engineering-assistant-agent` | Astro; routes work by data class, with this repository's registry and standards as its policy authority |
 | `aimodels-wiki` | Public model governance data derived from this work |
 | `ethops` | Autonomous IT operations framework governed under this policy stack |
-| `nistcrosswalk-com-website` | Multi-framework crosswalk explorer; its source-acquisition and receipt patterns are a reference for `tools/rmf-compare` |
+| `nistcrosswalk-com-website` | Multi-framework crosswalk explorer; its source-acquisition and receipt patterns are a reference for the planned `tools/rmf-compare` |

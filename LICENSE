@@ -22,5 +22,7 @@ SOFTWARE.
 
 ---
 
-SCOPE: This license applies to all content in this repository: code,
-documentation, model cards, templates and data.
+SCOPE: This license applies to all content authored for this repository:
+code, documentation, model cards, templates and data. Third-party files keep
+their upstream license; CODE_OF_CONDUCT.md is adapted from the Contributor
+Covenant v2.0 and remains under CC BY 4.0.

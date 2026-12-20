@@ -8,7 +8,6 @@ version: "0.1"
 status: "Draft"
 owner: "Donald Fountain"
 repository: "vintagedon/nist-ai-rmf-cookbook"
-kind: "data"
 tags:
   - type: reference
   - domain: governance
@@ -24,7 +23,7 @@ related_documents:
 
 # 🧭 Cookbook Design
 
-**Design status.** Version 0.1, written during the v0.3 repository refresh. The two licensing decisions are Locked. The twelve architectural decisions in section 6 are Proposed until the owner reviews them. Start with sections 1, 5 and 6.
+**Design status.** Version 0.1, written during the repository refresh (the roadmap's v0.2.x corrections milestone). The two licensing decisions are Locked. The twelve architectural decisions in section 6 are Proposed until the owner reviews them. Start with sections 1, 5 and 6.
 
 **Locked** decisions have the owner's approval. **Proposed** choices await review. **Deferred** ideas stay out of the current build.
 
@@ -112,11 +111,11 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 ## 5. Invariants and constraints
 
 - The repository is public. Nothing private is committed: no credentials, client or employer material, internal infrastructure detail beyond what published documents already name, or private planning. Public design records carry the technical decision, its rationale, the alternatives considered and its approval status.
-- Everything is MIT licensed (L1).
+- Everything authored for the repository is MIT licensed (L1); `CODE_OF_CONDUCT.md` keeps the Contributor Covenant's CC BY 4.0.
 - New work adds no CIS-derived data; third-party material is referenced, not copied (P9).
 - Data classification boundaries, service approvals and risk acceptances are the owner's decisions. Agents document evidence and propose changes; they never change a boundary.
 - AI RMF 1.0 remains the implemented baseline until a reviewed migration analysis says otherwise (P6).
-- Project application code lives only under the planned `tools/` directory (P5).
+- Project application code lives only under the planned `tools/` directory (P5). Existing development tooling (`shared/generate_tree.py`, `.vscode/`) stays where it is.
 - Nothing is deleted. Tracked documentation is retired in place with a pointer to its replacement.
 
 ---
@@ -125,7 +124,7 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 
 | ID | Date | Decision | Alternatives considered | Why | Status and authority |
 |---|---|---|---|---|---|
-| L1 | 2026-12-20 | MIT license for all content: code, documentation, model cards, templates and data. | MIT for code with CC BY 4.0 for content (the v0.2 split). | One license is simpler to apply, cite and enforce. | Locked: owner decision, 2026-12-20 |
+| L1 | 2026-12-20 | MIT license for all content authored for this repository: code, documentation, model cards, templates and data. Third-party files keep their upstream license. | MIT for code with CC BY 4.0 for content (the March 2026 documentation split, never in a published release). | One license is simpler to apply, cite and enforce. | Locked: owner decision, 2026-12-20 |
 | L2 | 2026-12-20 | The copyright holder is Donald Fountain. | None. | He owns and authors the repository. | Locked: owner decision, 2026-12-20 |
 | P1 | 2026-12-20 | Model cards become three linked records: model, service offering and deployment assessment. | One card per model. | Training and retention depend on the serving path, not the model; one model has many offerings and deployments. | Proposed |
 | P2 | 2026-12-20 | Assurance fields use evidence states (contractually committed, vendor documented, independently assessed, internally verified, unknown, not applicable) instead of yes or no. | Boolean fields. | Yes/no fields overclaim, and several states can hold for one property at once. | Proposed |
@@ -158,7 +157,7 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 | Item | Kind | Owner | Next step |
 |---|---|---|---|
 | Some published mappings and risk scenarios disagree with the standards, for example on logging and retention | risk | Donald Fountain | Correction backlog, one reviewed change at a time |
-| Schema validation is documented but not implemented | risk | Donald Fountain | Planned; see the roadmap |
+| Schema validation is documented but not implemented | risk | Donald Fountain | On the correction backlog; not yet on the roadmap |
 | SI RMF 2.0 is an initial public draft | question | Donald Fountain | Migration analysis before anything is adopted |
 | Twelve architectural decisions in section 6 are Proposed | question | Donald Fountain | Owner review |
 
@@ -168,4 +167,5 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 
 | Date | Spec | Sections changed |
 |---|---|---|
+| 2026-12-20 | 2026-12-20-cookbook-spec-01a-review-fixes | Design status, 5, 6 (L1), 8, frontmatter |
 | 2026-12-20 | 2026-12-20-cookbook-spec-01-repository-refresh | All (created) |

@@ -120,7 +120,7 @@ nist-ai-rmf-cookbook/
 ├── 📄 CLAUDE.md                       # Pointer to AGENTS.md
 ├── 📄 mission-statement.md
 ├── 📄 LICENSE
-├── 📄 LICENSE-DATA                    # Retired; everything is MIT (see LICENSE)
+├── 📄 LICENSE-DATA                    # Retired; see LICENSE
 ├── 📄 README.md                       # This file
 └── 📄 ROADMAP.md                      # Direction and milestone status
 ```
