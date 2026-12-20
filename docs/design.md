@@ -39,7 +39,7 @@ The Cookbook publishes the AI governance system RadioAstronomy.io actually runs,
 | Vendor model cards in `model-cards/` | Astro's routing of work by data class, which belongs to `engineering-assistant-agent` and reads this repository's registry and standards as its policy authority |
 | Reusable templates in `policy-templates/`, `standards/`, `risk-scenario-templates/`, `appendices-templates/` and `model-cards-templates/` | The public model wiki, which belongs to `aimodels-wiki` |
 | Documentation standards in `docs/documentation-standards/` | Private planning material, which stays out of the repository |
-| The planned `tools/` directory and its outputs | The framework text itself, which NIST publishes |
+| The `tools/` directory and its public examples | The framework text itself, which NIST publishes |
 
 ### Shared resources
 
@@ -53,7 +53,7 @@ The Cookbook publishes the AI governance system RadioAstronomy.io actually runs,
 
 ## 2. System overview
 
-The Cookbook is a documentation system with a small amount of planned tooling. Nothing in it runs as a service.
+The Cookbook is a documentation system with an offline comparison tool. Nothing in it runs as a service.
 
 ```mermaid
 flowchart LR
@@ -65,7 +65,7 @@ flowchart LR
   S -.->|patterns extracted| T
   C -.->|patterns extracted| T
   R --> A[Astro routing, external]
-  X[Planned tools] -.->|evidence| P
+  X[rmf-compare] -.->|evidence| P
 ```
 
 | Component | Location | Responsibility |
@@ -78,7 +78,7 @@ flowchart LR
 | Model cards | `model-cards/`, `policies-proxmox-cluster/model-cards/` | Vendor model assessments (YAML) and deployment-specific cards |
 | Templates | the five template directories listed in section 1 | Reusable patterns extracted from the implementation |
 | Schemas | `schemas/` | Validation schemas, planned; the directory documents them today |
-| Tools (planned) | `tools/rmf-compare/` and `tools/ai-evals/`, both planned | Source reconciliation and migration analysis; controlled evaluation of governance controls |
+| Tools | [rmf-compare](../tools/rmf-compare/README.md) and planned `tools/ai-evals/` | Source reconciliation, reference indexing and provisional draft analysis. Evaluation remains planned. |
 
 ---
 
@@ -89,7 +89,7 @@ flowchart LR
 | Governance documents and templates | Markdown in this repository | Pull requests merged by the owner | Readers, the team, Astro | Public; permanent in Git history |
 | Model cards | YAML in `model-cards/` and `policies-proxmox-cluster/model-cards/` | Pull requests | Readers, the public model wiki | Public |
 | Release archives | Zenodo records under the concept DOI above | The owner, once per release | Citers | Public; permanent |
-| Tool outputs (planned) | Under the planned `tools/` directory | The tools | Reviewers | Public once committed; raw downloads and working datasets stay outside Git |
+| Comparison evidence | Outside the checkout | rmf-compare | Reviewers | Private source snapshots, receipts, reports, decision overlays and audit index. Only synthetic examples enter Git. |
 | Planning material | Outside the repository | The owner | The owner | Private; never committed |
 
 Everything in this repository is public. Sensitivity is handled by keeping private material out, not by access control.
@@ -104,18 +104,20 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 | Model card YAML | Out | Card template fields and NIST trustworthiness mapping | Readers, the public model wiki |
 | Templates | Out | Reusable patterns under the MIT license | Other small teams |
 | Zenodo DOIs | Out | A concept DOI for the project and a version DOI per release | Citers |
-| Tool command lines (planned) | In and out | Deterministic, offline, JSON and Markdown output | Reviewers, from v0.3 |
+| rmf-compare CLI | In and out | Pinned inputs and Git commits produce deterministic offline JSON and Markdown | Reviewers |
 
 ---
 
 ## 5. Invariants and constraints
+
+The comparison tool treats source representation differences separately from changes between publications. CPRT and OSCAL share a lineage. A missing record, malformed receipt or changed pin stops the affected analysis. PDF interpretation and migration proposals remain provisional through human review. A citation hit identifies a location only.
 
 - The repository is public. Nothing private is committed: no credentials, client or employer material, internal infrastructure detail beyond what published documents already name, or private planning. Public design records carry the technical decision, its rationale, the alternatives considered and its approval status.
 - Everything authored for the repository is MIT licensed (L1); `CODE_OF_CONDUCT.md` keeps the Contributor Covenant's CC BY 4.0.
 - New work adds no CIS-derived data; third-party material is referenced, not copied (P9).
 - Data classification boundaries, service approvals and risk acceptances are the owner's decisions. Agents document evidence and propose changes; they never change a boundary.
 - AI RMF 1.0 remains the implemented baseline until a reviewed migration analysis says otherwise (P6).
-- Project application code lives only under the planned `tools/` directory (P5). Existing development tooling (`shared/generate_tree.py`, `.vscode/`) stays where it is.
+- Project application code lives only under the `tools/` directory (P5). Existing development tooling (`shared/generate_tree.py`, `.vscode/`) stays where it is.
 - Nothing is deleted. Tracked documentation is retired in place with a pointer to its replacement.
 
 ---
@@ -146,8 +148,8 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 | Concern | Approach |
 |---|---|
 | Deploy | A change reaches `main` through a pull request the owner merges. A release is a GitHub release archived on Zenodo as a new version of the concept record. |
-| Run | Nothing runs as a service. The planned tools will run on demand. |
-| Observe | Not applicable yet: there are no running components. |
+| Run | Invoke rmf-compare on demand. Only explicit acquisition accesses the network. |
+| Observe | Verify receipts, source identity, complete membership and output hashes. A failed check preserves previous evidence. |
 | Recover | Git history for content; Zenodo for every release. |
 
 ---
@@ -167,5 +169,6 @@ Everything in this repository is public. Sensitivity is handled by keeping priva
 
 | Date | Spec | Sections changed |
 |---|---|---|
+| 2026-12-20 | 2026-12-20-cookbook-spec-02-rmf-compare | 1 to 5, 7 and 9. Offline tool, data boundaries and review limits. |
 | 2026-12-20 | 2026-12-20-cookbook-spec-01a-review-fixes | Design status, 5, 6 (L1), 8, frontmatter |
 | 2026-12-20 | 2026-12-20-cookbook-spec-01-repository-refresh | All (created) |
