@@ -37,9 +37,9 @@ NIST sets the pace. The initial public draft of the SI RMF 2.0 (NIST SP 2400-101
 |-----------|--------|--------|
 | v0.2.x corrections and repository refresh | December 2026 to January 2027 | In progress |
 | SI RMF 2.0 analysis and public comment | Comment period closes February 8, 2027 | Planned |
-| `rmf-compare` source reconciliation | January 2027 | Planned |
+| `rmf-compare` source reconciliation | January 2027 | Implemented, review pending |
 | `ai-evals` and first experiment | Late January 2027 | Planned |
-| `rmf-compare` migration analysis and reference index; second experiment | February 2027 | Planned |
+| `rmf-compare` migration analysis and reference index; second experiment | February 2027 | rmf-compare analysis and index in review. Second experiment planned. |
 | OSCAL AI RMF profile | March 2027 | Planned |
 | v0.3 release with Zenodo DOI | March 2027 | Planned |
 | OSCAL assessment artifacts | Q2 2027 | Planned |
