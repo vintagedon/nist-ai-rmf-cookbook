@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) [Year] [Author/Organization]
+Copyright (c) 2025 Donald Fountain
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,8 +22,5 @@ SOFTWARE.
 
 ---
 
-SCOPE: This license applies to all source code files in this repository,
-including but not limited to: .py, .ps1, .sh, .js, .ts, .go, .rs, .sql files
-and any other executable or compilable code.
-
-For documentation, datasets, and other non-code content, see LICENSE-DATA.
+SCOPE: This license applies to all content in this repository: code,
+documentation, model cards, templates and data.
