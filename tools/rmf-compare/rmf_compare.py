@@ -115,10 +115,14 @@ def analyze(args):
         },
     )
     print(json.dumps(publish(args.output, products), sort_keys=True))
+    return analysis_status(doc, migration)
+
+
+def analysis_status(doc, migration):
     if any(migration["unassigned"].values()) or any(
         x["inventory"]["ambiguous"] for x in doc.values()
     ):
-        return 2
+        return 3
     return 0
 
 

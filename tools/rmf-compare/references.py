@@ -87,7 +87,9 @@ def files(repo, commit):
         mode, kind, oid = meta.split()
         p = PurePosixPath(path)
         reason = "included"
-        if kind != "blob" or mode not in ("100644", "100755"):
+        if p.parts[0] == "tools":
+            reason = "tooling"
+        elif kind != "blob" or mode not in ("100644", "100755"):
             reason = "nonregular"
         elif p.suffix.lower() not in FORMATS:
             reason = "extension"
@@ -100,12 +102,6 @@ def files(repo, commit):
             "recycle-bin",
         }:
             reason = "excluded directory"
-        elif p.parts[0] == "tools" and set(p.parts) & {
-            "output",
-            "analysis",
-            "generated",
-        }:
-            reason = "tool output"
         yield dict(path=path, blob=oid, format=p.suffix.lower(), reason=reason)
 
 

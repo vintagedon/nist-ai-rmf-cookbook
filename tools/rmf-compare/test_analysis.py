@@ -22,6 +22,7 @@ Examples
 """
 
 import subprocess
+import sys
 import tempfile
 import unittest
 from copy import deepcopy
@@ -42,8 +43,10 @@ def corpus(*ids):
     return {key: row(key) for key in ids}
 
 
-def proposed(a, b):
-    return dict(old=a, new=b, reason="Test evidence", complete=True, moves_checked=True)
+def proposed(a, b, **extra):
+    group = dict(old=list(a), new=list(b), reason="Test evidence", **extra)
+    group["evidence"] = compare.binding_for(group, a, b)
+    return group
 
 
 def result(a, b, groups, decisions=None):
@@ -157,33 +160,57 @@ class Migration(unittest.TestCase):
             ([], ["MAP 1"], "added"),
         ]:
             a, b = corpus(*left), corpus(*right)
-            g = result(a, b, [proposed(left, right)])["groups"][0]
+            g = result(a, b, [proposed(a, b, complete=True, moves_checked=True)])[
+                "groups"
+            ][0]
             self.assertEqual(g["kind"], expected)
             self.assertEqual((g["old"], g["new"]), (left, right))
         a = corpus("MAP 1")
         b = {"MAP 1": row("MAP 1", title="New title")}
-        q = proposed(list(a), list(b))
+        q = proposed(a, b)
         g = result(a, b, [q])["groups"][0]
         self.assertEqual(g["kind"], "identical")
         self.assertTrue(g["heading_diff"])
-        q["relation"] = "reused"
         b["MAP 1"] = row("MAP 1", "Review a switch.")
+        q = proposed(a, b, relation="reused")
         self.assertEqual(result(a, b, [q])["groups"][0]["kind"], "modified")
 
     def test_missing_negative_evidence_and_double_claim(self):
         a = corpus("MAP 1")
-        g = proposed(list(a), [])
-        del g["moves_checked"]
-        with self.assertRaises(ValueError):
+        g = proposed(a, {}, complete=True)
+        with self.assertRaisesRegex(ValueError, "absence not verified"):
             result(a, {}, [g])
-        g = proposed(list(a), list(a))
-        with self.assertRaises(ValueError):
+        g = proposed(a, a)
+        with self.assertRaisesRegex(ValueError, "duplicate migration member"):
             result(a, a, [g, g])
         self.assertEqual(result(a, {}, [])["unassigned"]["old"], ["MAP 1"])
 
+    def test_proposal_binding_required(self):
+        a = corpus("MAP 1")
+        group = proposed(a, a)
+        self.assertEqual(
+            result(a, a, [group])["groups"][0]["binding"], group["evidence"]
+        )
+        missing = group.copy()
+        del missing["evidence"]
+        for invalid in (
+            missing,
+            dict(group, evidence=""),
+            dict(group, evidence=None),
+            dict(group, evidence="bogus"),
+        ):
+            with (
+                self.subTest(proposal=invalid),
+                self.assertRaisesRegex(ValueError, "proposal binding"),
+            ):
+                result(a, a, [invalid])
+        changed = {"MAP 1": row("MAP 1", "Different.")}
+        with self.assertRaisesRegex(ValueError, "proposal binding"):
+            result(a, changed, [group])
+
     def test_rejected_sample_and_reused_approval(self):
         a = corpus("MAP 1")
-        g = proposed(list(a), list(a))
+        g = proposed(a, a)
         s = result(a, a, [g])
         self.assertEqual(s["groups"][0]["authority"], "pending")
         k = s["groups"][0]["binding"]
@@ -204,7 +231,10 @@ class Migration(unittest.TestCase):
         )
         changed = {"MAP 1": row("MAP 1", "Different.")}
         self.assertEqual(
-            result(a, changed, [g], decisions)["groups"][0]["authority"], "pending"
+            result(a, changed, [proposed(a, changed)], decisions)["groups"][0][
+                "authority"
+            ],
+            "pending",
         )
         decisions["sample"]["disposition"] = "reject"
         self.assertEqual(
@@ -215,11 +245,31 @@ class Migration(unittest.TestCase):
         d = {k: corpus("MAP 1") for k in ["PDF1", "IPD2", "OSCAL1"]}
 
         def run():
-            return result(d["PDF1"], d["IPD2"], [proposed(["MAP 1"], ["MAP 1"])])
+            return result(d["PDF1"], d["IPD2"], [proposed(d["PDF1"], d["IPD2"])])
 
         before = run()
         d["OSCAL1"]["MAP 1"] = row("MAP 1", "Only this representation changes.")
         self.assertEqual(run(), before)
+
+
+class CommandLine(unittest.TestCase):
+    def test_analysis_status(self):
+        doc = {"PDF1": {"inventory": {"ambiguous": []}}}
+        complete = {"unassigned": {"old": [], "new": []}}
+        pending = {"unassigned": {"old": [], "new": ["MAP 1"]}}
+        self.assertEqual(rmf_compare.analysis_status(doc, complete), 0)
+        self.assertEqual(rmf_compare.analysis_status(doc, pending), 3)
+        ambiguous = {"PDF1": {"inventory": {"ambiguous": ["MAP 1"]}}}
+        self.assertEqual(rmf_compare.analysis_status(ambiguous, complete), 3)
+
+    def test_cli_errors(self):
+        cli = [sys.executable, "-S", rmf_compare.__file__]
+        usage = subprocess.run([*cli, "run"], capture_output=True)
+        self.assertEqual(usage.returncode, 2)
+        self.assertIn(b"usage:", usage.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            failed = subprocess.run([*cli, "verify", tmp], capture_output=True)
+            self.assertEqual(failed.returncode, 1)
 
 
 class References(unittest.TestCase):
@@ -237,31 +287,55 @@ class References(unittest.TestCase):
         self.assertEqual(tokens("MAP 2")[0][3], "category")
         self.assertEqual([v[4] for v in tokens("MAP 1.1-1.3")], ["range", "shorthand"])
 
+    def test_tooling_excluded_from_both_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            policy = "policies-proxmox-cluster/example.md"
+            tools = ["tools/rmf-compare/README.md", "tools/other/config.yml"]
+            for name in [policy, *tools]:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("example: MEASURE 2.1 and MEASURE 2.10")
+            snapshot = self.snapshot(root, policy, *tools)
+            index = references.scan(root, snapshot)
+            reasons = {f["path"]: f["reason"] for f in index["manifest"]}
+            self.assertEqual(reasons[policy], "included")
+            for name in tools:
+                self.assertEqual(reasons[name], "tooling")
+            for view in (index, index["legacy"]):
+                self.assertEqual(
+                    [(hit["path"], hit["target"]) for hit in view["hits"]],
+                    [(policy, "MEASURE 2.1"), (policy, "MEASURE 2.10")],
+                )
+
+    @staticmethod
+    def snapshot(root, *names):
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", root, *args], text=True
+            ).strip()
+
+        git("init", "-q")
+        git("add", *names)
+        return git(
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "commit-tree",
+            git("write-tree"),
+            "-m",
+            "Test",
+        )
+
     def test_snapshot(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)
 
-            def git(*args):
-                return subprocess.check_output(
-                    ["git", "-C", d, *args], text=True
-                ).strip()
-
-            git("init", "-q")
             (path / "a.md").write_text("GOVERN 1.6 and GOVERN 1.6")
             (path / "b.yml").write_text("example: MAP-1.1")
             (path / ".gitignore").write_text("ignored.md\n")
-            git("add", "a.md", "b.yml", ".gitignore")
-            tree = git("write-tree")
-            commit = git(
-                "-c",
-                "user.name=Test",
-                "-c",
-                "user.email=fixture@example.invalid",
-                "commit-tree",
-                tree,
-                "-m",
-                "Test",
-            )
+            commit = self.snapshot(path, "a.md", "b.yml", ".gitignore")
             original = references.scan(d, commit)
             self.assertEqual(len(original["hits"]), 3)
             (path / "a.md").write_text("MAP 9.9")

@@ -227,7 +227,7 @@ def migration(old, new, index, proposals, decisions=None):
             )
             seen[n].update(ids)
         bind = binding_for(g, old, new)
-        require(bind == g.get("evidence", bind), "stale proposal")
+        require(bind == g.get("evidence"), "missing or stale proposal binding")
         relation = g.get("relation", "same")
         require(not (set(g.get("alternatives", [])) - set(new)), "unknown alternative")
         status = "pending"

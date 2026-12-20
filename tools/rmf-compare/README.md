@@ -72,7 +72,14 @@ NIST publishes the [AI RMF 1.0 PDF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI
 python rmf_compare.py run --inputs "$INPUTS" --repo "$REPO" --commit "$BASE" --historical "$HISTORY" --output "$OUTPUT"
 ```
 
-With no analyst inputs, migration members stay unassigned. Review the outputs even if the program exits successfully. Exit 0 indicates completed accounting, 2 indicates outstanding extraction or membership review on a valid invocation, and 1 indicates a hard failure. Command-line syntax errors also exit 2 with usage on stderr. A failed run leaves prior outputs untouched.
+With no analyst inputs, migration members stay unassigned. Review the outputs even if the program exits successfully. A failed run leaves prior outputs untouched.
+
+| Exit | Meaning |
+|---|---|
+| 0 | The command succeeded. For a run, accounting is complete. Human approval is separate. |
+| 1 | Hard failure. Check the error before retrying. |
+| 2 | Invalid command-line syntax. Usage appears on stderr. |
+| 3 | The run wrote valid results. Review ambiguous extraction or unassigned migration members. |
 
 For replay use the identical Git snapshots, wheels, tool revision and private files. Add `--notes FILE`, `--proposals FILE` and `--decisions FILE` only when the corresponding JSON inputs exist. Always choose a fresh output directory. No network fallback, database or inference service is used.
 
@@ -82,12 +89,12 @@ JSON uses UTF-8, LF, sorted object keys and ordered arrays. Strings retain decim
 
 - `observations.json` retains native identifiers, raw and normalized text, headings, hashes and PDF, HTML or JSON locators. PDF file pages are one-based. Coordinates are points from the top left. JSON array indexes are zero-based. OSCAL categories use statement prose. Subcategories use overview prose. The reader never substitutes a suggested action.
 - `comparison.json` and `discrepancies.md` retain six pairs per outcome. Edits give the start and exclusive end in the first normalized string, original span and replacement. Canonical comparison applies NFC and whitespace folding. Private `receipts/layout.json` maps each PDF digest to line-break tokens with `join` or `retain`. Unknown wraps remain uncertain. Diagnostic word counts do not change the canonical strings.
-- `references.json` and `reference-index.md` scan tracked Markdown, YAML and JSON blobs only. Hits use one-based line and column, with zero-based hit indexes in the inverse map. Ambiguous prose, shorthand and ranges stay outside resolved totals. The scanner never judges a policy mapping.
+- `references.json` and `reference-index.md` scan tracked Markdown, YAML and JSON blobs only. Both the current index and the legacy count exclude the entire top-level `tools/` subtree. The manifest records these paths as `tooling` so examples and configuration cannot inflate the totals. Hits use one-based line and column, with zero-based hit indexes in the inverse map. Ambiguous prose, shorthand and ranges stay outside resolved totals. The scanner never judges a policy mapping.
 - `migration.json` and `migration.md` compare the two PDFs. Each group lists its prior and proposed members, evidence, references, body class and heading edits. Look up 1.0 discrepancies by `comparison_slots`. Identical numbers are candidates, never proof of continuity. A review decision cannot adopt a draft.
 
 ## Private overlays
 
-Use the output of an initial run to prepare overlays outside Git. The optional notes object maps an ID to its slot `binding`, proposed `significance` and `reason`. The proposals array uses `old` and `new` ID arrays, `relation` and `reason`. Record alternatives separately. A one-sided proposal requires verified `complete` and `moves_checked` flags. Supply `evidence` from `compare.binding_for` to reject stale proposals. Keep unresolved groups explicit. Do not claim the same member twice.
+Use the output of an initial run to prepare overlays outside Git. The optional notes object maps an ID to its slot `binding`, proposed `significance` and `reason`. The proposals array uses `old` and `new` ID arrays, `relation` and `reason`. Record alternatives separately. A one-sided proposal requires verified `complete` and `moves_checked` flags. Every proposal requires an `evidence` value from `compare.binding_for(group, old, new)`, where `old` and `new` are the PDF1 and IPD2 row dictionaries. Missing or stale bindings fail the run. Review changed evidence before recomputing a binding. Keep unresolved groups explicit. Do not claim the same member twice.
 
 Decisions use a `sample` entry bound to `extraction_basis` and group entries keyed by group binding. Each entry requires `binding`, `reviewer`, `date`, `reason` and `disposition`. Only an explicit `accept` on both the matching sample and matching group permits an accepted-for-review label. Keep this input restricted to authorized reviewers. Bindings detect drift, they do not authenticate reviewers. A change of source bytes, rules or members requires revalidation.
 
