@@ -80,8 +80,7 @@ command-2
 
 ## License
 
-- **Code**: [MIT License](LICENSE)
-- **Data/Content**: [CC-BY-4.0](LICENSE-DATA)
+- **Code and content**: [MIT License](LICENSE)
 
 ---
 
